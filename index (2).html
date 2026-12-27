@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pick One, Janam</title>
+<meta name="claude:search" content="A cute 19-question this-or-that couple quiz with two cartoon cats and a love note at the end. Picks are listed at the end.">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#b85c74;color:#fff8ee;font-family:system-ui,sans-serif;text-align:center;transition:background .4s}
+main{max-width:420px;margin:auto;padding:28px 18px}
+h1{font-size:2rem;line-height:1.2;text-shadow:0 2px 0 #1d2b4f}
+.hearts{font-size:1.1rem;letter-spacing:1px}
+button,.btn{display:block;width:100%;margin:12px 0;padding:15px;border:3px solid #1d2b4f;border-radius:40px;background:#fff8ee;color:#1d2b4f;font:700 1.05rem system-ui,sans-serif;text-decoration:none;cursor:pointer}
+button.on{background:#ffd1dc;box-shadow:0 0 0 4px #fff}
+button:disabled{opacity:.45}
+svg{width:100%;max-width:300px}
+.card{background:#fff8ee;color:#1d2b4f;border-radius:20px;padding:18px;margin:14px 0;text-align:left;white-space:pre-line;line-height:1.6;user-select:text}
+small{display:block;opacity:.9}
+</style></head><body><main id="app"></main>
+<script>
+const Q=[["My hugs or my kisses?","Hugs","Kisses"],["A night in with me or a night out with me?","Night in","Night out"],["My good morning texts or my goodnight calls?","Texts","Calls"],["My laugh or my smile?","My laugh","My smile"],["Me in your hoodie or me in a dress?","Your hoodie","A dress"],
+["A movie date or a long drive with me?","Movie date","Long drive"],["My voice notes or my selfies?","Voice notes","Selfies"],["A forehead kiss or a lip kiss?","Forehead kiss","Lip kiss"],["My silly side or my romantic side?","Silly side","Romantic side"],["Breakfast in bed or a candlelight dinner?","Breakfast in bed","Candlelight dinner"],["My eyes or my voice?","Your eyes","Your voice"],["Dancing with me or singing with me?","Dancing","Singing"],["A rainy walk or a sunset together?","Rainy walk","Sunset"],["Me being clingy or me being shy?","Clingy","Shy"],["A long text or a long voice note from me?","Long text","Long voice note"],["Matching outfits or matching phone wallpapers?","Outfits","Wallpapers"],["Gaming with me or cooking with me?","Gaming","Cooking"],["Me stealing your food or your hoodie?","My food","My hoodie"],["Me saying “I miss you” or “I’m proud of you”?","I miss you","I’m proud of you"]];
+const PROP="💗 🌙 📱 😊 👗 🎬 🤳 😘 🤪 🕯️ 👀 🎶 🌧️ 🥺 💬 👕 🎮 🍟 🫂".split(" ");
+const POSE=[[12,8,-8,0,0],[0,0,0,0,0],[-4,-6,6,0,0],[4,0,0,-10,6],[6,-10,10,4,-8]];
+const BG=["#b85c74","#5d68ad","#b9772f","#6d7f45","#8a66a6"];
+const NOTE="Just remember that I'm all yours, and your Minahil loves you more than words can ever express. Nothing can ever change what we have or the love I have for you. I will always choose you, in every situation and under all circumstances, no matter what life throws our way. You are so special to me, even more than you could ever imagine. You make me feel loved, seen, valued, and cared for, and that means more to me than you'll ever know. I'm so grateful to have you in my life, and I hope you never forget how deeply and genuinely I love you. ❤️🫂💋";
+function cat(x,y,a,fur,soft,dir,extra){return `<g transform="translate(${x} ${y})" stroke="#4a3142" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path fill="none" stroke="${fur}" stroke-width="14" d="${dir>0?'M50 145C0 160 4 115 18 100':'M100 145C150 160 146 115 132 100'}"/>
+<ellipse fill="${fur}" cx="75" cy="125" rx="34" ry="36"/><ellipse fill="${soft}" stroke="none" cx="75" cy="132" rx="20" ry="23"/>
+<ellipse fill="${soft}" cx="60" cy="160" rx="13" ry="8"/><ellipse fill="${soft}" cx="90" cy="160" rx="13" ry="8"/>
+<path fill="none" stroke="${fur}" stroke-width="13" d="${dir>0?'M48 112Q32 128 36 140':'M102 112Q118 128 114 140'}"/>
+<g transform="rotate(${a} 75 90)"><path fill="${fur}" d="M30 55Q25 8 38 12L60 27Q75 23 90 27L112 12Q125 8 120 55Q130 100 75 100Q20 100 30 55Z"/>
+<g fill="#4a3142"><ellipse cx="56" cy="60" rx="6" ry="8"/><ellipse cx="94" cy="60" rx="6" ry="8"/></g><g fill="#fff" stroke="none"><circle cx="58" cy="57" r="2.5"/><circle cx="96" cy="57" r="2.5"/></g>
+<g fill="#ff8fab" stroke="none" opacity=".6"><circle cx="45" cy="76" r="8"/><circle cx="105" cy="76" r="8"/></g>
+<path fill="none" d="M67 75q4 6 8 0q4 6 8 0M22 66l18 3M22 80l18-3M128 66l-18 3M128 80l-18-3"/>${extra}</g></g>`}
+function CATS(k){const [g,l,r,u,v]=POSE[k%5],m=140+(u+v)/2;return `<svg viewBox="-20 -30 340 210" role="img" aria-label="A cat couple holding hands">
+${cat(g,u,l,"#9b8579","#f3e3d3",1,'<path fill="#6c8f6a" d="M75 101l-18-9v18zM75 101l18-9v18z"/>')}${cat(150-g,v,r,"#f2b183","#fff1e2",-1,'<g fill="#e56b8c"><circle cx="104" cy="23" r="7"/><circle cx="116" cy="29" r="7"/><circle cx="106" cy="35" r="7"/></g>')}
+<g fill="none" stroke-width="12" stroke-linecap="round"><path stroke="#9b8579" d="M${g+102} ${115+u}Q${g+122} ${m+5} 147 ${m}"/><path stroke="#f2b183" d="M${198-g} ${115+v}Q${178-g} ${m+5} 153 ${m}"/></g><circle cx="150" cy="${m}" r="9" fill="#fff1e2" stroke="#4a3142" stroke-width="3"/>
+<text x="150" y="4" font-size="30" text-anchor="middle">${PROP[k]}</text></svg>`}
+const app=document.getElementById("app");
+let i=0,picks=[];
+function el(tag,text,cls,parent=app){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.appendChild(e);return e}
+function btn(text,fn,cls){const b=el("button",text,cls);b.onclick=fn;return b}
+function clear(bg){app.textContent="";document.body.style.background=bg;scrollTo(0,0)}
+function art(k=0){const d=el("div","");d.innerHTML=CATS(k)}
+function home(){clear(BG[0]);el("h1","Janam, pick one 💕");art();el("p","19 questions. No “both” allowed!");btn("Start ▶",()=>{i=0;picks=[];question()});}
+function question(){clear(BG[i%5]);el("small","pick one. no “both”.");el("div","♥".repeat(i+1)+"♡".repeat(Q.length-1-i),"hearts");el("h1",(i+1)+". "+Q[i][0]);
+const opts=[1,2].map(n=>btn((n==1?"a)  ":"b)  ")+Q[i][n],()=>{picks[i]=Q[i][n];opts.forEach(o=>o.classList.remove("on"));opts[n-1].classList.add("on");next.disabled=false}));
+art(i);const next=btn(i<Q.length-1?"Next ➜":"Finish 💋",()=>{if(i<Q.length-1){i++;question()}else{last()}});next.disabled=true}
+function last(){clear(BG[0]);el("h1","Janam 💋");art();el("div",NOTE,"card");el("p","Screenshot your answers and send them to Minahil 📸");el("div",picks.map((p,n)=>(n+1)+". "+p).join("\n"),"card");
+btn("Home",home)}
+home();
+</script></body></html>
